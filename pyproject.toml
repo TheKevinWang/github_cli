@@ -1,0 +1,48 @@
+[project]
+license = "MIT"
+license-files = ["LICENSE"]
+name = "website-cli-github"
+version = "0.1.2"
+description = "Browser CLI for GitHub.com account, organization, repository and project workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["website-cli-community>=0.1.2,<0.2", "click>=8.1,<8.2", "pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+browser = ["website-cli-zendriver>=0.1.1,<0.2"]
+# Arbitrary equality excludes local builds that share the upstream release number.
+spinneret = ["website-cli-spinneret==0.1.1", "spinneret===0.1.5"]
+camoufox = ["website-cli-camoufox>=0.1.1,<0.2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.25", "ruff>=0.9", "mypy>=1.14", "build>=1.2"]
+
+[project.scripts]
+github-cli = "github_cli.cli:main"
+
+[project.entry-points."website_cli.sites"]
+github = "github_cli.module:definition"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/github_cli"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/docs", "/tests", "/tools/fixture_site.py", "/README.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
