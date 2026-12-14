@@ -1,4 +1,4 @@
-# GitHub browser CLI
+# GitHub CLI
 
 `github-cli` automates tasks that require the GitHub website because GitHub’s
 public APIs and official CLI (`gh`) lack an equivalent operation. It supports
