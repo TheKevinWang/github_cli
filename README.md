@@ -4,7 +4,7 @@
 public APIs and official CLI (`gh`) lack an equivalent operation. It supports
 two-factor authentication (2FA), runs commands across multiple accounts
 concurrently, and assigns separate proxies through a proxy file or
-[Spinneret](https://github.com/TikHub/Spinneret).
+[Spinneret](https://github.com/TikHub/Spinneret). Uses [website-cli](https://github.com/TheKevinWang/website_cli) web automation framework. 
 
 ## Examples
 
